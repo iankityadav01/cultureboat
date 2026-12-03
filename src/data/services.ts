@@ -1,0 +1,73 @@
+import type { ServiceDiscipline } from "@/types";
+
+export const servicesSectionMeta = {
+  labelDesktop: "Table of Contents — Disciplines",
+  labelMobile: "Disciplines Index",
+  range: "01 — 06",
+};
+
+export const serviceDisciplines: ServiceDiscipline[] = [
+  {
+    id: "brand-strategy",
+    number: "01",
+    title: "Brand Strategy",
+    description: "Positioning, voice, and cultural insight built to endure.",
+    mobileCtaLabel: "Start a strategy project",
+    previewImage: "/images/service-strategy.jpg",
+    previewAlt: "Brand Strategy creative review preview",
+    href: "#contact",
+  },
+  {
+    id: "identity-design",
+    number: "02",
+    title: "Identity & Design",
+    description: "Visual systems, packaging, and digital flagships.",
+    mobileCtaLabel: "Start a design project",
+    previewImage: "/images/work-taruna-seth.jpg",
+    previewAlt: "Identity and Design stationery and packaging preview",
+    href: "#contact",
+    defaultActive: true,
+  },
+  {
+    id: "social-media",
+    number: "03",
+    title: "Social Media",
+    description: "Story-led feeds, reels, and community growth.",
+    mobileCtaLabel: "Start a social project",
+    previewImage: "/images/work-koe-beauty.jpg",
+    previewAlt: "Social Media campaign preview",
+    href: "#contact",
+  },
+  {
+    id: "pr-placements",
+    number: "04",
+    title: "PR & Placements",
+    description: "Magazine features, celebrity dressing, and press.",
+    mobileCtaLabel: "Start a PR project",
+    previewImage: "/images/work-gazal-gupta.jpg",
+    previewAlt: "PR and Placements couture press preview",
+    href: "#contact",
+  },
+  {
+    id: "photography-styling",
+    number: "05",
+    title: "Photography & Styling",
+    mobileTitle: "Photography",
+    description: "Bridal lookbooks, campaigns, and still lifes.",
+    mobileCtaLabel: "Book a campaign shoot",
+    previewImage: "/images/service-photography.jpg",
+    previewAlt: "Photography and Styling campaign shoot preview",
+    href: "#contact",
+  },
+  {
+    id: "influencer-affiliate",
+    number: "06",
+    title: "Influencer & Affiliate",
+    mobileTitle: "Influencers",
+    description: "Curated creator collaborations that drive demand.",
+    mobileCtaLabel: "Start creator seeding",
+    previewImage: "/images/service-influencers.jpg",
+    previewAlt: "Influencer and Affiliate seeding preview",
+    href: "#contact",
+  },
+];
