@@ -91,13 +91,4 @@ All copy, client rosters, disciplines, and metadata live in typed files under `s
 - `src/data/clients.ts` — Marquee client names
 - `src/data/work.ts` — Featured home cases, spotlight case-study spreads (`placeholder: true`), and all 52 brands (`Brand[]`)
 
-## Swapping Images (`/public/images`)
 
-All imagery is loaded locally through `next/image` from `public/images/`. To replace generated/placeholder plates with real studio photography, overwrite the matching `.jpg` files in `public/images/` (keeping similar aspect ratios) or update the `src`/`image` paths in `src/data/site.ts`, `src/data/services.ts`, and `src/data/work.ts`.
-
-## Deploying to Vercel
-
-1. Push the repository to GitHub/GitLab/Bitbucket.
-2. Import the project in [Vercel](https://vercel.com) (Framework Preset: **Next.js**).
-3. Add environment variables (`NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`) in Project Settings → Environment Variables.
-4. Deploy — Vercel automatically runs `pnpm build` and serves optimised AVIF/WebP images via Next.js Image Optimization.
