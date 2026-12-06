@@ -1,105 +1,138 @@
-import Image from "next/image";
-import { RotatingBadge } from "@/components/motion/RotatingBadge";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import {
+  WorkHeroBackdrop,
+  WorkHeroBackCard,
+  WorkHeroBoat,
+  WorkHeroLedgerCard,
+  WorkHeroLedgerRow,
+  WorkHeroSticker,
+  WorkHeroText,
+} from "@/components/motion/WorkHeroMotion";
+import { StickerBadge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { workHeroContent } from "@/data/work";
 
-interface WorkHeroProps {
-  countLabel: string;
-}
-
-export function WorkHero({ countLabel }: WorkHeroProps) {
+export function WorkHero() {
   return (
     <section
       aria-labelledby="work-hero-heading"
-      className="bg-surface pt-6 md:pt-12 pb-12 md:pb-16 relative overflow-hidden"
+      className="bg-surface pt-8 md:pt-14 pb-12 md:pb-20 relative overflow-hidden"
     >
-      <Container className="relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left (7 cols): Giant Headline + Intro + Live Count */}
-          <div className="lg:col-span-7 relative z-20 flex flex-col gap-4 md:gap-6">
-            <span className="font-mono text-mono-sm uppercase text-coral-accessible">
-              {workHeroContent.eyebrow}
-            </span>
+      <WorkHeroBackdrop />
 
-            <h1 id="work-hero-heading" className="font-cover text-cover-xl text-ink text-balance">
-              {workHeroContent.headlinePrefix}{" "}
-              <span className="italic text-coral-accessible">{workHeroContent.headlineAccent}</span>{" "}
-              {workHeroContent.headlineSuffix}
-            </h1>
+      <Container className="relative z-10">
+        {/* Typographic Editorial Spread (Zero Images) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left (7 cols): Giant Headline + Intro + Quick Jump Actions */}
+          <div className="lg:col-span-7 flex flex-col gap-5 md:gap-6">
+            <WorkHeroText y={30} initialOpacity={0.35}>
+              <h1 id="work-hero-heading" className="font-cover text-cover-xl text-ink text-balance">
+                {workHeroContent.headlinePrefix}{" "}
+                <span className="italic text-coral-accessible">
+                  {workHeroContent.headlineAccent}
+                </span>{" "}
+                {workHeroContent.headlineSuffix}
+              </h1>
+            </WorkHeroText>
 
-            <p className="font-body text-body-md md:text-body-lg text-ink-muted max-w-prose text-pretty">
-              {workHeroContent.intro}
-            </p>
+            <WorkHeroText y={22} initialOpacity={0} delay={0.14}>
+              <p className="font-body text-body-md md:text-body-lg text-ink-muted max-w-prose text-pretty">
+                {workHeroContent.intro}
+              </p>
+            </WorkHeroText>
 
-            <div className="flex items-center gap-2 md:gap-4 pt-1">
-              <svg
-                width="24"
-                height="14"
-                viewBox="0 0 36 18"
-                fill="none"
-                className="text-coral-accessible shrink-0"
-                aria-hidden="true"
+            <WorkHeroText
+              y={18}
+              initialOpacity={0}
+              delay={0.22}
+              className="flex flex-wrap items-center gap-4 pt-1"
+            >
+              <a
+                href="#index"
+                className="inline-flex items-center gap-2 rounded-full bg-coral-accessible hover:bg-coral-hover text-on-primary px-7 py-3.5 min-h-[44px] font-label text-label-md transition-colors duration-180 ease-state-change"
               >
-                <path d="M2 12L10 17H26L34 12H2Z" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M18 12V2L26 12" stroke="currentColor" strokeWidth="1.6" />
-              </svg>
-              <span className="font-mono text-mono-sm uppercase text-ink" aria-live="polite">
-                {countLabel}
-              </span>
-            </div>
+                <span>{workHeroContent.browseCta}</span>
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-1.5 text-ink hover:text-coral-accessible min-h-[44px] font-label text-label-md transition-colors"
+              >
+                <span className="underline underline-offset-4">{workHeroContent.contactCta}</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-180 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </a>
+            </WorkHeroText>
           </div>
 
-          {/* Right (5 cols): Overlapping Tall Arch + Two Tilted Polaroids + Rotating Badge */}
-          <div className="lg:col-span-5 relative flex items-center justify-center pt-2 lg:pt-0">
-            <div className="relative w-64 sm:w-72 aspect-[3/4] rounded-t-full overflow-hidden border-2 border-ink/15 shadow-xl bg-surface-sand z-10">
-              <Image
-                src={workHeroContent.archImage.src}
-                alt={workHeroContent.archImage.alt}
-                fill
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 640px) 256px, 288px"
-                className="object-cover"
-              />
-            </div>
+          {/* Right (5 cols): Editorial Archive Ledger Card */}
+          <div className="lg:col-span-5 relative pt-2 lg:pt-0">
+            <WorkHeroBackCard className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl bg-surface-sand border border-ink/15" />
 
-            {/* Tilted Polaroid Top-Left */}
-            <div className="hidden md:block w-36 -rotate-6 bg-surface-card p-1 pb-4 rounded-sm shadow-lg border border-outline-subtle absolute -top-4 left-0 z-20">
-              <div className="relative aspect-square overflow-hidden rounded-sm bg-surface-elevated">
-                <Image
-                  src={workHeroContent.polaroidTop.src}
-                  alt={workHeroContent.polaroidTop.alt}
-                  fill
-                  sizes="144px"
-                  className="object-cover"
-                />
+            <WorkHeroLedgerCard className="relative z-10 rounded-2xl bg-primary text-on-primary p-6 md:p-8 border border-outline-navy shadow-xl flex flex-col gap-6">
+              <div className="flex items-center justify-between border-b border-surface/15 pb-3">
+                <span className="font-mono text-mono-sm uppercase text-coral-on-navy">
+                  {workHeroContent.ledgerEyebrow}
+                </span>
+                <WorkHeroBoat className="text-coral-on-navy">
+                  <svg width="28" height="16" viewBox="0 0 48 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16L13 22H35L44 16H4Z"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M24 16V3L34 16"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M24 3L14 16"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </WorkHeroBoat>
               </div>
-              <span className="font-mono text-mono-sm text-ink-subtle block mt-1">
-                {workHeroContent.polaroidTop.caption}
-              </span>
-            </div>
 
-            {/* Tilted Polaroid Bottom-Right */}
-            <div className="hidden md:block w-36 rotate-6 bg-surface-card p-1 pb-4 rounded-sm shadow-lg border border-outline-subtle absolute -bottom-4 right-0 z-20">
-              <div className="relative aspect-square overflow-hidden rounded-sm bg-surface-elevated">
-                <Image
-                  src={workHeroContent.polaroidBottom.src}
-                  alt={workHeroContent.polaroidBottom.alt}
-                  fill
-                  sizes="144px"
-                  className="object-cover"
-                />
+              <div className="flex items-baseline gap-4">
+                <span className="font-cover text-cover-lg text-coral-on-navy tabular-nums leading-none">
+                  {workHeroContent.ledgerTotal}
+                </span>
+                <span className="font-body text-body-sm text-on-navy-muted">
+                  {workHeroContent.ledgerTotalLabel}
+                </span>
               </div>
-              <span className="font-mono text-mono-sm text-ink-subtle block mt-1">
-                {workHeroContent.polaroidBottom.caption}
-              </span>
-            </div>
 
-            {/* Rotating Circular Text Badge */}
-            <RotatingBadge
-              text={workHeroContent.badgeText}
-              className="absolute -bottom-2 md:-bottom-6 right-2 md:right-auto md:left-1 w-24 h-24 md:w-28 md:h-28 z-30"
-            />
+              <div className="grid grid-cols-2 gap-x-6 gap-y-2 border-t border-surface/15 pt-4">
+                {workHeroContent.ledgerCategories.map((cat, idx) => (
+                  <WorkHeroLedgerRow
+                    key={cat.label}
+                    index={idx}
+                    className="flex items-baseline justify-between border-b border-surface/10 py-1.5"
+                  >
+                    <span className="font-mono text-mono-sm uppercase text-surface">
+                      {cat.label}
+                    </span>
+                    <span className="font-mono text-mono-sm text-coral-on-navy tabular-nums">
+                      {cat.count}
+                    </span>
+                  </WorkHeroLedgerRow>
+                ))}
+              </div>
+            </WorkHeroLedgerCard>
+
+            <WorkHeroSticker className="hidden sm:block absolute -bottom-3 -left-3 z-20">
+              <StickerBadge variant="coralSoft" rotation="-3">
+                {workHeroContent.stickerLabel}
+              </StickerBadge>
+            </WorkHeroSticker>
           </div>
         </div>
       </Container>

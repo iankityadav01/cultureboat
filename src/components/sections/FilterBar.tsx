@@ -35,7 +35,7 @@ export function FilterBar({
   return (
     <section
       aria-label="Filter brands"
-      className="bg-surface border-y border-coral-accessible/40 sticky top-[93px] md:top-[105px] z-40"
+      className="bg-surface border-y border-coral-accessible/40 sticky top-[61px] md:top-[77px] z-40"
     >
       <Container className="py-2 md:py-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 md:gap-4">
         <div

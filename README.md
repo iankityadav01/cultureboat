@@ -90,5 +90,3 @@ All copy, client rosters, disciplines, and metadata live in typed files under `s
 - `src/data/process.ts` — 4-stop voyage steps
 - `src/data/clients.ts` — Marquee client names
 - `src/data/work.ts` — Featured home cases, spotlight case-study spreads (`placeholder: true`), and all 52 brands (`Brand[]`)
-
-

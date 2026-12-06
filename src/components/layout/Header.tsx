@@ -63,24 +63,6 @@ export function Header() {
           <MobileMenu />
         </div>
       </div>
-
-      <div className="border-t border-ink/10 bg-surface-elevated/60">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-1 flex items-center justify-between gap-4">
-          <span className="font-mono text-mono-sm uppercase text-ink-subtle hidden sm:inline">
-            {siteContent.mastheadMetaDesktop}
-          </span>
-          <span className="font-mono text-mono-sm uppercase text-ink-subtle sm:hidden">
-            {siteContent.mastheadMetaMobile}
-          </span>
-
-          <span className="font-mono text-mono-sm uppercase text-ink-subtle hidden sm:inline">
-            {isWorkPage ? siteContent.workIssueLabelDesktop : siteContent.homeIssueLabel}
-          </span>
-          <span className="font-mono text-mono-sm uppercase text-ink-subtle sm:hidden">
-            {isWorkPage ? siteContent.workIssueLabelMobile : siteContent.homeIssueLabel}
-          </span>
-        </div>
-      </div>
     </header>
   );
 }

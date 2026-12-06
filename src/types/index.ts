@@ -60,23 +60,6 @@ export interface FeaturedCase {
   href: string;
 }
 
-export interface SpotlightStory {
-  id: string;
-  number: string;
-  categoryLabel: string;
-  figureCaption: string;
-  title: string;
-  image: string;
-  imageAlt: string;
-  layout: "arch-left" | "circle-right" | "full-bleed";
-  brief: string;
-  whatWeDid: string;
-  result: string;
-  mobileSummary: string;
-  href: string;
-  placeholder: boolean;
-}
-
 export interface StatItem {
   id: string;
   value: string;

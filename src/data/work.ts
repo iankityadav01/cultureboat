@@ -1,4 +1,4 @@
-import type { Brand, FeaturedCase, SpotlightStory, StatItem } from "@/types";
+import type { Brand, FeaturedCase, StatItem } from "@/types";
 
 export const featuredWorkSectionMeta = {
   eyebrow: "Selected Stories",
@@ -47,76 +47,22 @@ export const workHeroContent = {
   headlineAccent: "built",
   headlineSuffix: "on social.",
   intro: "Fashion labels, jewellers, cafes and creators. 50+ stories, told one post at a time.",
-  badgeText: "EVERYBODY LOVES A GOOD STORY • WE LOVE TO BUILD THEM •",
-  archImage: {
-    src: "/images/hero-bridal.jpg",
-    alt: "Bridal couture cover story",
-  },
-  polaroidTop: {
-    src: "/images/hero-polki.jpg",
-    alt: "Polki jewellery",
-    caption: "Fig. 01",
-  },
-  polaroidBottom: {
-    src: "/images/hero-saree.jpg",
-    alt: "Silk drape",
-    caption: "Fig. 02",
-  },
+  browseCta: "Browse catalogue",
+  contactCta: "Start a project",
+  stickerLabel: "Since 2017 · Delhi",
+  ledgerEyebrow: "Archive Ledger · Vol. 09",
+  ledgerTotal: "52",
+  ledgerTotalLabel: "Brands built across social, PR & design",
+  ledgerCategories: [
+    { label: "Fashion", count: "20" },
+    { label: "Lifestyle", count: "10" },
+    { label: "Accessories", count: "07" },
+    { label: "Food", count: "07" },
+    { label: "Decor / Home", count: "03" },
+    { label: "Creators", count: "03" },
+    { label: "Beauty", count: "02" },
+  ],
 };
-
-export const spotlightStories: SpotlightStory[] = [
-  {
-    id: "spotlight-taruna-seth",
-    number: "No. 01",
-    categoryLabel: "FASHION",
-    figureCaption: "Fig. 01 — Taruna Seth Atelier",
-    title: "Taruna Seth",
-    image: "/images/work-taruna-seth.jpg",
-    imageAlt: "Taruna Seth editorial",
-    layout: "arch-left",
-    brief: "Placeholder copy for translating artisanal couture into a cohesive digital flagship.",
-    whatWeDid: "Identity refresh, tactile packaging, and editorial lookbook direction.",
-    result: "Placeholder outcome highlighting bridal season demand and press pickup.",
-    mobileSummary:
-      "Placeholder copy: Identity refresh, tactile packaging, and editorial bridal lookbook direction.",
-    href: "#contact",
-    placeholder: true,
-  },
-  {
-    id: "spotlight-gazal-gupta",
-    number: "No. 02",
-    categoryLabel: "FASHION",
-    figureCaption: "Fig. 02 — Gazal Gupta Gala",
-    title: "Gazal Gupta",
-    image: "/images/work-gazal-gupta.jpg",
-    imageAlt: "Gazal Gupta gala placement",
-    layout: "circle-right",
-    brief: "Placeholder copy for scaling red-carpet visibility during couture week.",
-    whatWeDid: "Celebrity dressing, magazine feature placements, and launch-night social.",
-    result: "Placeholder outcome covering national editorial spreads and bridal enquiries.",
-    mobileSummary:
-      "Placeholder copy: Celebrity dressing, national magazine features, and couture launch social.",
-    href: "#contact",
-    placeholder: true,
-  },
-  {
-    id: "spotlight-pernias",
-    number: "No. 03",
-    categoryLabel: "LIFESTYLE · FIG. 03",
-    figureCaption: "",
-    title: "Pernia's Pop-Up Shop",
-    image: "/images/work-pernias.jpg",
-    imageAlt: "Pernia's Pop-Up Shop campaign",
-    layout: "full-bleed",
-    brief:
-      "Placeholder copy for multi-designer festive social storytelling and creator amplification across India.",
-    whatWeDid: "",
-    result: "",
-    mobileSummary: "",
-    href: "#contact",
-    placeholder: true,
-  },
-];
 
 export const workRibbonsContent = {
   coralRibbonDesktop: "FASHION ✦ BEAUTY ✦ FOOD ✦ JEWELLERY ✦ DECOR ✦ CREATORS ✦",

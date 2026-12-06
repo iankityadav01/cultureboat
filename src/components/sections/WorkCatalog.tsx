@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BrandIndex } from "@/components/sections/BrandIndex";
 import { FilterBar } from "@/components/sections/FilterBar";
-import { SpotlightStories } from "@/components/sections/SpotlightStories";
 import { WorkHero } from "@/components/sections/WorkHero";
 import type { Brand, BrandCategoryFilter } from "@/types";
 
@@ -29,10 +28,6 @@ export function WorkCatalog({ brands, initialCategory = "all" }: WorkCatalogProp
 
   const isFiltered = activeCategory !== "all" || searchQuery.trim().length > 0;
 
-  const countLabel = !isFiltered
-    ? `SHOWING ${brands.length} BRANDS`
-    : `SHOWING ${filteredBrands.length} ${filteredBrands.length === 1 ? "BRAND" : "BRANDS"}`;
-
   const syncCategoryToUrl = (nextCategory: BrandCategoryFilter) => {
     setActiveCategory(nextCategory);
     if (typeof window === "undefined") return;
@@ -56,7 +51,7 @@ export function WorkCatalog({ brands, initialCategory = "all" }: WorkCatalogProp
 
   return (
     <>
-      <WorkHero countLabel={countLabel} />
+      <WorkHero />
       <FilterBar
         activeCategory={activeCategory}
         searchQuery={searchQuery}
@@ -64,8 +59,9 @@ export function WorkCatalog({ brands, initialCategory = "all" }: WorkCatalogProp
         onCategoryChange={syncCategoryToUrl}
         onSearchChange={setSearchQuery}
       />
-      <SpotlightStories />
       <BrandIndex
+        key={activeCategory}
+        activeCategory={activeCategory}
         brands={filteredBrands}
         totalCount={brands.length}
         isFiltered={isFiltered}

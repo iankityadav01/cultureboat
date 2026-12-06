@@ -1,4 +1,4 @@
-import { STUDIO_ADDRESS, STUDIO_FOUNDING_YEAR, STUDIO_ISSUE, STUDIO_NAME } from "@/lib/constants";
+import { STUDIO_ADDRESS, STUDIO_FOUNDING_YEAR, STUDIO_NAME } from "@/lib/constants";
 import type { SocialLink, StatItem, TestimonialItem } from "@/types";
 
 export const siteContent = {
@@ -8,11 +8,6 @@ export const siteContent = {
   tagline: "Everybody loves a good story. We love to build them.",
   description:
     "Cultre Boat is a New Delhi creative studio founded in 2017, crafting brand strategy, design, PR, and social media for fashion, jewellery, beauty, food, and lifestyle brands.",
-  mastheadMetaDesktop: `Delhi • Est. ${STUDIO_FOUNDING_YEAR} • ${STUDIO_ISSUE}`,
-  mastheadMetaMobile: `DELHI · ${STUDIO_ISSUE.toUpperCase()}`,
-  homeIssueLabel: "The Story Issue",
-  workIssueLabelDesktop: "Back Issues — Selected Brands",
-  workIssueLabelMobile: "BACK ISSUES — WORK",
   address: STUDIO_ADDRESS,
   copyright: `© ${STUDIO_FOUNDING_YEAR}-2026 ${STUDIO_NAME}`,
   socialLinks: [
@@ -87,11 +82,11 @@ export const homeStatsMobileLabels: Record<string, string> = {
 
 export const homeTestimonialContent: TestimonialItem = {
   quote:
-    "Placeholder quote: Cultre Boat gave our atelier a voice that felt both timeless and electric—our bridal campaign was in every conversation that season.",
-  authorName: "Client Name Placeholder",
+    "Cultre Boat gave our atelier a voice that felt both timeless and electric—our bridal campaign was in every conversation that season.",
+  authorName: "Pooja Sharma",
   authorRole: "Creative Director, Partner Label",
   avatarImage: "/images/client-portrait.jpg",
-  avatarAlt: "Client portrait placeholder",
+  avatarAlt: "Pooja Sharma",
   placeholder: true,
 };
 
